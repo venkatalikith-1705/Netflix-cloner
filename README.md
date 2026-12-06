@@ -1,5 +1,11 @@
 # StreamFlix
 
+## Live Website
+
+- Website: [https://streamflix-f6ji.onrender.com](https://streamflix-f6ji.onrender.com)
+- Health API: [https://streamflix-f6ji.onrender.com/api/health](https://streamflix-f6ji.onrender.com/api/health)
+- Movies API: [https://streamflix-f6ji.onrender.com/api/movies](https://streamflix-f6ji.onrender.com/api/movies)
+
 StreamFlix is a responsive movie and series catalogue served by one Express application. The original HTML/CSS/JavaScript is served from `templates/` and `static/`; Node.js serves the APIs and Supabase integration. `backend/app.py` is the old Flask/SQLite implementation and is not part of the production runtime.
 
 ## Run locally
