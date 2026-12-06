@@ -1,0 +1,384 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #111;
+    color: white;
+    font-family: Arial, sans-serif;
+}
+
+.navbar {
+    width: 100%;
+    min-height: 75px;
+    padding: 15px 5%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #080808;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    gap: 20px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: #e50914;
+}
+
+.logo span {
+    color: white;
+}
+
+nav {
+    display: flex;
+    gap: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: #e50914;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#searchInput {
+    padding: 10px;
+    border: 1px solid #555;
+    background: #222;
+    color: white;
+    border-radius: 5px;
+    width: 180px;
+}
+
+.profile {
+    background: #e50914;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: white;
+}
+
+.hero {
+    min-height: 500px;
+    background:
+        linear-gradient(to right, #000 5%, transparent 100%),
+        linear-gradient(to top, #111, transparent 65%),
+        url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600")
+        center/cover;
+    display: flex;
+    align-items: center;
+    padding: 50px 7%;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.tag {
+    color: #e50914;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 15px;
+}
+
+.hero h1 {
+    font-size: 55px;
+    margin-bottom: 20px;
+}
+
+.hero-description {
+    line-height: 1.7;
+    margin-bottom: 25px;
+    color: #ddd;
+}
+
+button {
+    border: none;
+    padding: 12px 22px;
+    cursor: pointer;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-right: 8px;
+    transition: 0.3s;
+}
+
+.play-btn {
+    background: white;
+    color: black;
+}
+
+.play-btn:hover {
+    background: #e50914;
+    color: white;
+}
+
+.info-btn {
+    background: #555;
+    color: white;
+}
+
+.info-btn:hover {
+    background: #777;
+}
+
+.movie-section {
+    padding: 25px 5%;
+}
+
+.app-error {
+    margin: 20px 5%;
+    padding: 14px;
+    border: 1px solid #a33;
+    border-radius: 5px;
+    background: #351919;
+    color: #ffb3b3;
+}
+
+.movie-section h2 {
+    font-size: 23px;
+    margin-bottom: 20px;
+}
+
+.movie-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(155px, 1fr));
+    gap: 18px;
+}
+
+.movie-card {
+    background: #202020;
+    border-radius: 8px;
+    overflow: hidden;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.movie-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 5px 20px #000;
+}
+
+.movie-card img {
+    width: 100%;
+    height: 235px;
+    object-fit: cover;
+    display: block;
+}
+
+.movie-info {
+    padding: 12px;
+}
+
+.movie-info h3 {
+    font-size: 15px;
+    margin-bottom: 7px;
+}
+
+.movie-info p {
+    color: #bbb;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+
+.card-buttons {
+    display: flex;
+    gap: 5px;
+}
+
+.card-buttons button {
+    padding: 8px;
+    font-size: 12px;
+    margin: 0;
+}
+
+.add-btn {
+    background: #e50914;
+    color: white;
+}
+
+.details-btn {
+    background: #444;
+    color: white;
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 200;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal-content {
+    background: #222;
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    border-radius: 10px;
+    position: relative;
+}
+
+.modal-content h2 {
+    color: #e50914;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    line-height: 1.7;
+    margin-bottom: 15px;
+    color: #ddd;
+}
+
+.auth-form {
+    display: grid;
+    gap: 14px;
+}
+
+.auth-form label {
+    display: grid;
+    gap: 7px;
+    color: #ddd;
+}
+
+.auth-form input {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid #555;
+    border-radius: 5px;
+    background: #111;
+    color: white;
+}
+
+.auth-form .auth-error {
+    min-height: 1.4em;
+    margin: 0;
+    color: #ff7777;
+}
+
+.auth-form button {
+    margin: 0;
+}
+
+.movie-card button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.close-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: #e50914;
+    color: white;
+    padding: 8px 12px;
+}
+
+footer {
+    background: #080808;
+    padding: 35px;
+    text-align: center;
+    color: #aaa;
+    line-height: 2;
+    margin-top: 30px;
+}
+
+footer h2 {
+    color: #e50914;
+}
+
+@media (max-width: 850px) {
+    .navbar {
+        flex-wrap: wrap;
+    }
+
+    nav {
+        order: 3;
+        width: 100%;
+        overflow-x: auto;
+        padding: 10px 0;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+}
+
+@media (max-width: 500px) {
+    .nav-right {
+        width: 100%;
+    }
+
+    #searchInput {
+        flex: 1;
+    }
+
+    .hero {
+        min-height: 400px;
+    }
+
+    .hero h1 {
+        font-size: 30px;
+    }
+
+    .movie-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .movie-card img {
+        height: 210px;
+    }
+}
+
+
+.genre-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 20px 0;
+}
+
+.genre-buttons button {
+    background: #292929;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 20px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.genre-buttons button:hover {
+    background: #e50914;
+    border-color: #e50914;
+    transform: scale(1.05);
+}
+
+#genreSections {
+    margin-top: 30px;
+}
+
+#genreSections .movie-section {
+    margin-bottom: 40px;
+}
